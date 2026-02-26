@@ -11,5 +11,5 @@ openapi-python-client generate --path open-api-client.json --config ./open-api-c
 Replace all */* with application/json in the error response sections:
 
 ```sh  
-sed 's|"\*/\*"|"application/json"|g' open-api-client.json > open-api-client-fixed.json 
+sed 's|"\*/\*"|"application/json"|g' ./docs/openapi.json > ./docs/openapi.json
 ```
