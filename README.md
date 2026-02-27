@@ -21,7 +21,9 @@ sed 's|"\*/\*"|"application/json"|g' ./docs/openapi.json > ./docs/openapi-fixed.
 ```sh
 openapi-python-client generate --path ./docs/openapi-fixed.json --config ./open-api-client-config.json --output-path ./steve
 ```
+
 ## Usage
+
 First, create a client:
 
 ```python
@@ -84,6 +86,7 @@ client = AuthenticatedClient(
 ```
 
 Things to know:
+
 1. Every path/method combo becomes a Python module with four functions:
     1. `sync`: Blocking request that returns parsed data (if successful) or `None`
     1. `sync_detailed`: Blocking request that always returns a `Request`, optionally with `parsed` set if the request was successful.
