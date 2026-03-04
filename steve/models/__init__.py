@@ -46,10 +46,12 @@ from .get_log_params import GetLogParams
 from .get_log_params_log_type import GetLogParamsLogType
 from .get_log_response import GetLogResponse
 from .get_log_response_status import GetLogResponseStatus
+from .get_meter_values_sort import GetMeterValuesSort
 from .get_user_filter import GetUserFilter
 from .install_certificate_params import InstallCertificateParams
 from .install_certificate_params_certificate_type import InstallCertificateParamsCertificateType
 from .key_value import KeyValue
+from .meter_value_dto import MeterValueDto
 from .multiple_charge_point_select import MultipleChargePointSelect
 from .ocpp_operation_response_availability_status import OcppOperationResponseAvailabilityStatus
 from .ocpp_operation_response_cancel_reservation_status import OcppOperationResponseCancelReservationStatus
@@ -197,10 +199,12 @@ __all__ = (
     "GetLogParamsLogType",
     "GetLogResponse",
     "GetLogResponseStatus",
+    "GetMeterValuesSort",
     "GetUserFilter",
     "InstallCertificateParams",
     "InstallCertificateParamsCertificateType",
     "KeyValue",
+    "MeterValueDto",
     "MultipleChargePointSelect",
     "OcppOperationResponseAvailabilityStatus",
     "OcppOperationResponseCancelReservationStatus",
