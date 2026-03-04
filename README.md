@@ -12,7 +12,7 @@ uv sync --no-dev
 
 Replace all */* with application/json in the error response sections:
 
-```sh  
+```sh
 sed 's|"\*/\*"|"application/json"|g' ./docs/openapi.json > ./docs/openapi-fixed.json
 ```
 
@@ -27,7 +27,7 @@ openapi-python-client generate --path ./docs/openapi-fixed.json --config ./open-
 First, create a client:
 
 ```python
-from ste_ve_rest_api_documentation_client import Client
+from steve import Client
 
 client = Client(base_url="https://api.example.com")
 ```
@@ -35,7 +35,7 @@ client = Client(base_url="https://api.example.com")
 If the endpoints you're going to hit require authentication, use `AuthenticatedClient` instead:
 
 ```python
-from ste_ve_rest_api_documentation_client import AuthenticatedClient
+from steve import AuthenticatedClient
 
 client = AuthenticatedClient(base_url="https://api.example.com", token="SuperSecretToken")
 ```
@@ -43,9 +43,9 @@ client = AuthenticatedClient(base_url="https://api.example.com", token="SuperSec
 Now call your endpoint and use your models:
 
 ```python
-from ste_ve_rest_api_documentation_client.models import MyDataModel
-from ste_ve_rest_api_documentation_client.api.my_tag import get_my_data_model
-from ste_ve_rest_api_documentation_client.types import Response
+from steve.models import MyDataModel
+from steve.api.my_tag import get_my_data_model
+from steve.types import Response
 
 with client as client:
     my_data: MyDataModel = get_my_data_model.sync(client=client)
@@ -56,9 +56,9 @@ with client as client:
 Or do the same thing with an async version:
 
 ```python
-from ste_ve_rest_api_documentation_client.models import MyDataModel
-from ste_ve_rest_api_documentation_client.api.my_tag import get_my_data_model
-from ste_ve_rest_api_documentation_client.types import Response
+from steve.models import MyDataModel
+from steve.api.my_tag import get_my_data_model
+from steve.types import Response
 
 async with client as client:
     my_data: MyDataModel = await get_my_data_model.asyncio(client=client)
@@ -69,7 +69,7 @@ By default, when you're calling an HTTPS API it will attempt to verify that SSL 
 
 ```python
 client = AuthenticatedClient(
-    base_url="https://internal_api.example.com", 
+    base_url="https://internal_api.example.com",
     token="SuperSecretToken",
     verify_ssl="/path/to/certificate_bundle.pem",
 )
@@ -79,8 +79,8 @@ You can also disable certificate validation altogether, but beware that **this i
 
 ```python
 client = AuthenticatedClient(
-    base_url="https://internal_api.example.com", 
-    token="SuperSecretToken", 
+    base_url="https://internal_api.example.com",
+    token="SuperSecretToken",
     verify_ssl=False
 )
 ```
@@ -95,14 +95,14 @@ Things to know:
 
 1. All path/query params, and bodies become method arguments.
 1. If your endpoint had any tags on it, the first tag will be used as a module name for the function (my_tag above)
-1. Any endpoint which did not have a tag will be in `ste_ve_rest_api_documentation_client.api.default`
+1. Any endpoint which did not have a tag will be in `steve.api.default`
 
 ## Advanced customizations
 
 There are more settings on the generated `Client` class which let you control more runtime behavior, check out the docstring on that class for more info. You can also customize the underlying `httpx.Client` or `httpx.AsyncClient` (depending on your use-case):
 
 ```python
-from ste_ve_rest_api_documentation_client import Client
+from steve import Client
 
 def log_request(request):
     print(f"Request event hook: {request.method} {request.url} - Waiting for response")
@@ -123,7 +123,7 @@ You can even set the httpx client directly, but beware that this will override a
 
 ```python
 import httpx
-from ste_ve_rest_api_documentation_client import Client
+from steve import Client
 
 client = Client(
     base_url="https://api.example.com",
