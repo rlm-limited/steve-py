@@ -1,13 +1,8 @@
 from typing import Literal, cast
 
-SuccessResponseUnlockStatusResponse = Literal["NotSupported", "Unlocked", "UnlockFailed"]
+SuccessResponseUnlockStatusResponse = Literal['NotSupported', 'Unlocked', 'UnlockFailed']
 
-SUCCESS_RESPONSE_UNLOCK_STATUS_RESPONSE_VALUES: set[SuccessResponseUnlockStatusResponse] = {
-    "NotSupported",
-    "Unlocked",
-    "UnlockFailed",
-}
-
+SUCCESS_RESPONSE_UNLOCK_STATUS_RESPONSE_VALUES: set[SuccessResponseUnlockStatusResponse] = { 'NotSupported', 'Unlocked', 'UnlockFailed',  }
 
 def check_success_response_unlock_status_response(value: str) -> SuccessResponseUnlockStatusResponse:
     if value in SUCCESS_RESPONSE_UNLOCK_STATUS_RESPONSE_VALUES:

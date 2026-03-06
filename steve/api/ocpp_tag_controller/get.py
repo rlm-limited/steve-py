@@ -1,17 +1,26 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.api_error_response import ApiErrorResponse
+from ...models.get_blocked import check_get_blocked
 from ...models.get_blocked import GetBlocked
+from ...models.get_expired import check_get_expired
 from ...models.get_expired import GetExpired
+from ...models.get_in_transaction import check_get_in_transaction
 from ...models.get_in_transaction import GetInTransaction
+from ...models.get_user_filter import check_get_user_filter
 from ...models.get_user_filter import GetUserFilter
 from ...models.ocpp_tag_overview import OcppTagOverview
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -25,7 +34,11 @@ def _get_kwargs(
     blocked: GetBlocked | Unset = UNSET,
     note: str | Unset = UNSET,
     user_filter: GetUserFilter | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -63,7 +76,9 @@ def _get_kwargs(
 
     params["userFilter"] = json_user_filter
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -71,17 +86,19 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ApiErrorResponse | list[OcppTagOverview] | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ApiErrorResponse | list[OcppTagOverview] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
-        for response_200_item_data in _response_200:
+        for response_200_item_data in (_response_200):
             response_200_item = OcppTagOverview.from_dict(response_200_item_data)
+
+
 
             response_200.append(response_200_item)
 
@@ -90,25 +107,35 @@ def _parse_response(
     if response.status_code == 400:
         response_400 = ApiErrorResponse.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = ApiErrorResponse.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 404:
         response_404 = ApiErrorResponse.from_dict(response.json())
 
+
+
         return response_404
 
     if response.status_code == 422:
         response_422 = ApiErrorResponse.from_dict(response.json())
 
+
+
         return response_422
 
     if response.status_code == 500:
         response_500 = ApiErrorResponse.from_dict(response.json())
+
+
 
         return response_500
 
@@ -118,9 +145,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ApiErrorResponse | list[OcppTagOverview]]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ApiErrorResponse | list[OcppTagOverview]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -141,8 +166,9 @@ def sync_detailed(
     blocked: GetBlocked | Unset = UNSET,
     note: str | Unset = UNSET,
     user_filter: GetUserFilter | Unset = UNSET,
+
 ) -> Response[ApiErrorResponse | list[OcppTagOverview]]:
-    """Returns a list of Ocpp Tags based on the query parameters.
+    """  Returns a list of Ocpp Tags based on the query parameters.
     The query parameters can be used to filter the Ocpp Tags.
 
     Args:
@@ -167,18 +193,20 @@ def sync_detailed(
 
     Returns:
         Response[ApiErrorResponse | list[OcppTagOverview]]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         ocpp_tag_pk=ocpp_tag_pk,
-        id_tag=id_tag,
-        parent_id_tag=parent_id_tag,
-        user_id=user_id,
-        expired=expired,
-        in_transaction=in_transaction,
-        blocked=blocked,
-        note=note,
-        user_filter=user_filter,
+id_tag=id_tag,
+parent_id_tag=parent_id_tag,
+user_id=user_id,
+expired=expired,
+in_transaction=in_transaction,
+blocked=blocked,
+note=note,
+user_filter=user_filter,
+
     )
 
     response = client.get_httpx_client().request(
@@ -186,7 +214,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -200,8 +227,9 @@ def sync(
     blocked: GetBlocked | Unset = UNSET,
     note: str | Unset = UNSET,
     user_filter: GetUserFilter | Unset = UNSET,
+
 ) -> ApiErrorResponse | list[OcppTagOverview] | None:
-    """Returns a list of Ocpp Tags based on the query parameters.
+    """  Returns a list of Ocpp Tags based on the query parameters.
     The query parameters can be used to filter the Ocpp Tags.
 
     Args:
@@ -226,21 +254,22 @@ def sync(
 
     Returns:
         ApiErrorResponse | list[OcppTagOverview]
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        ocpp_tag_pk=ocpp_tag_pk,
-        id_tag=id_tag,
-        parent_id_tag=parent_id_tag,
-        user_id=user_id,
-        expired=expired,
-        in_transaction=in_transaction,
-        blocked=blocked,
-        note=note,
-        user_filter=user_filter,
-    ).parsed
+ocpp_tag_pk=ocpp_tag_pk,
+id_tag=id_tag,
+parent_id_tag=parent_id_tag,
+user_id=user_id,
+expired=expired,
+in_transaction=in_transaction,
+blocked=blocked,
+note=note,
+user_filter=user_filter,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -254,8 +283,9 @@ async def asyncio_detailed(
     blocked: GetBlocked | Unset = UNSET,
     note: str | Unset = UNSET,
     user_filter: GetUserFilter | Unset = UNSET,
+
 ) -> Response[ApiErrorResponse | list[OcppTagOverview]]:
-    """Returns a list of Ocpp Tags based on the query parameters.
+    """  Returns a list of Ocpp Tags based on the query parameters.
     The query parameters can be used to filter the Ocpp Tags.
 
     Args:
@@ -280,24 +310,27 @@ async def asyncio_detailed(
 
     Returns:
         Response[ApiErrorResponse | list[OcppTagOverview]]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         ocpp_tag_pk=ocpp_tag_pk,
-        id_tag=id_tag,
-        parent_id_tag=parent_id_tag,
-        user_id=user_id,
-        expired=expired,
-        in_transaction=in_transaction,
-        blocked=blocked,
-        note=note,
-        user_filter=user_filter,
+id_tag=id_tag,
+parent_id_tag=parent_id_tag,
+user_id=user_id,
+expired=expired,
+in_transaction=in_transaction,
+blocked=blocked,
+note=note,
+user_filter=user_filter,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -311,8 +344,9 @@ async def asyncio(
     blocked: GetBlocked | Unset = UNSET,
     note: str | Unset = UNSET,
     user_filter: GetUserFilter | Unset = UNSET,
+
 ) -> ApiErrorResponse | list[OcppTagOverview] | None:
-    """Returns a list of Ocpp Tags based on the query parameters.
+    """  Returns a list of Ocpp Tags based on the query parameters.
     The query parameters can be used to filter the Ocpp Tags.
 
     Args:
@@ -337,19 +371,19 @@ async def asyncio(
 
     Returns:
         ApiErrorResponse | list[OcppTagOverview]
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            ocpp_tag_pk=ocpp_tag_pk,
-            id_tag=id_tag,
-            parent_id_tag=parent_id_tag,
-            user_id=user_id,
-            expired=expired,
-            in_transaction=in_transaction,
-            blocked=blocked,
-            note=note,
-            user_filter=user_filter,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+ocpp_tag_pk=ocpp_tag_pk,
+id_tag=id_tag,
+parent_id_tag=parent_id_tag,
+user_id=user_id,
+expired=expired,
+in_transaction=in_transaction,
+blocked=blocked,
+note=note,
+user_filter=user_filter,
+
+    )).parsed

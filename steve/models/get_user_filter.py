@@ -1,13 +1,8 @@
 from typing import Literal, cast
 
-GetUserFilter = Literal["All", "OnlyTagsWithoutUser", "OnlyTagsWithUser"]
+GetUserFilter = Literal['All', 'OnlyTagsWithoutUser', 'OnlyTagsWithUser']
 
-GET_USER_FILTER_VALUES: set[GetUserFilter] = {
-    "All",
-    "OnlyTagsWithoutUser",
-    "OnlyTagsWithUser",
-}
-
+GET_USER_FILTER_VALUES: set[GetUserFilter] = { 'All', 'OnlyTagsWithoutUser', 'OnlyTagsWithUser',  }
 
 def check_get_user_filter(value: str) -> GetUserFilter:
     if value in GET_USER_FILTER_VALUES:

@@ -1,31 +1,42 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.success_response_delete_certificate_status_enum_type_response import (
-    SuccessResponseDeleteCertificateStatusEnumTypeResponse,
-    check_success_response_delete_certificate_status_enum_type_response,
-)
 from ..types import UNSET, Unset
+
+from ..models.success_response_delete_certificate_status_enum_type_response import check_success_response_delete_certificate_status_enum_type_response
+from ..models.success_response_delete_certificate_status_enum_type_response import SuccessResponseDeleteCertificateStatusEnumTypeResponse
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
 
 T = TypeVar("T", bound="SuccessResponseDeleteCertificateStatusEnumType")
 
 
+
 @_attrs_define
 class SuccessResponseDeleteCertificateStatusEnumType:
-    """
-    Attributes:
-        charge_box_id (str | Unset):
-        response (SuccessResponseDeleteCertificateStatusEnumTypeResponse | Unset):
-    """
+    """ 
+        Attributes:
+            charge_box_id (str | Unset):
+            response (SuccessResponseDeleteCertificateStatusEnumTypeResponse | Unset):
+     """
 
     charge_box_id: str | Unset = UNSET
     response: SuccessResponseDeleteCertificateStatusEnumTypeResponse | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         charge_box_id = self.charge_box_id
@@ -34,15 +45,20 @@ class SuccessResponseDeleteCertificateStatusEnumType:
         if not isinstance(self.response, Unset):
             response = self.response
 
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if charge_box_id is not UNSET:
             field_dict["chargeBoxId"] = charge_box_id
         if response is not UNSET:
             field_dict["response"] = response
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -51,15 +67,19 @@ class SuccessResponseDeleteCertificateStatusEnumType:
 
         _response = d.pop("response", UNSET)
         response: SuccessResponseDeleteCertificateStatusEnumTypeResponse | Unset
-        if isinstance(_response, Unset):
+        if isinstance(_response,  Unset):
             response = UNSET
         else:
             response = check_success_response_delete_certificate_status_enum_type_response(_response)
+
+
+
 
         success_response_delete_certificate_status_enum_type = cls(
             charge_box_id=charge_box_id,
             response=response,
         )
+
 
         success_response_delete_certificate_status_enum_type.additional_properties = d
         return success_response_delete_certificate_status_enum_type

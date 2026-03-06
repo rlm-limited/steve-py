@@ -1,28 +1,37 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
+
+
+
+
 
 T = TypeVar("T", bound="ApiErrorResponse")
 
 
+
 @_attrs_define
 class ApiErrorResponse:
-    """
-    Attributes:
-        error (str | Unset):
-        message (str | Unset):
-        path (str | Unset):
-        status (int | Unset):
-        timestamp (datetime.datetime | Unset):
-    """
+    """ 
+        Attributes:
+            error (str | Unset):
+            message (str | Unset):
+            path (str | Unset):
+            status (int | Unset):
+            timestamp (datetime.datetime | Unset):
+     """
 
     error: str | Unset = UNSET
     message: str | Unset = UNSET
@@ -30,6 +39,10 @@ class ApiErrorResponse:
     status: int | Unset = UNSET
     timestamp: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         error = self.error
@@ -44,9 +57,11 @@ class ApiErrorResponse:
         if not isinstance(self.timestamp, Unset):
             timestamp = self.timestamp.isoformat()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if error is not UNSET:
             field_dict["error"] = error
         if message is not UNSET:
@@ -59,6 +74,8 @@ class ApiErrorResponse:
             field_dict["timestamp"] = timestamp
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -73,10 +90,13 @@ class ApiErrorResponse:
 
         _timestamp = d.pop("timestamp", UNSET)
         timestamp: datetime.datetime | Unset
-        if isinstance(_timestamp, Unset):
+        if isinstance(_timestamp,  Unset):
             timestamp = UNSET
         else:
             timestamp = isoparse(_timestamp)
+
+
+
 
         api_error_response = cls(
             error=error,
@@ -85,6 +105,7 @@ class ApiErrorResponse:
             status=status,
             timestamp=timestamp,
         )
+
 
         api_error_response.additional_properties = d
         return api_error_response

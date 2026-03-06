@@ -1,29 +1,36 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.get_composite_schedule_params_charging_rate_unit import (
-    GetCompositeScheduleParamsChargingRateUnit,
-    check_get_composite_schedule_params_charging_rate_unit,
-)
 from ..types import UNSET, Unset
+
+from ..models.get_composite_schedule_params_charging_rate_unit import check_get_composite_schedule_params_charging_rate_unit
+from ..models.get_composite_schedule_params_charging_rate_unit import GetCompositeScheduleParamsChargingRateUnit
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
 
 T = TypeVar("T", bound="GetCompositeScheduleParams")
 
 
+
 @_attrs_define
 class GetCompositeScheduleParams:
-    """
-    Attributes:
-        charge_box_id_list (list[str]): Should contain at least 1 element
-        connector_id (int):
-        duration_in_seconds (int):
-        charging_rate_unit (GetCompositeScheduleParamsChargingRateUnit | Unset):
-    """
+    """ 
+        Attributes:
+            charge_box_id_list (list[str]): Should contain at least 1 element
+            connector_id (int):
+            duration_in_seconds (int):
+            charging_rate_unit (GetCompositeScheduleParamsChargingRateUnit | Unset):
+     """
 
     charge_box_id_list: list[str]
     connector_id: int
@@ -31,8 +38,14 @@ class GetCompositeScheduleParams:
     charging_rate_unit: GetCompositeScheduleParamsChargingRateUnit | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
         charge_box_id_list = self.charge_box_id_list
+
+
 
         connector_id = self.connector_id
 
@@ -42,24 +55,27 @@ class GetCompositeScheduleParams:
         if not isinstance(self.charging_rate_unit, Unset):
             charging_rate_unit = self.charging_rate_unit
 
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "chargeBoxIdList": charge_box_id_list,
-                "connectorId": connector_id,
-                "durationInSeconds": duration_in_seconds,
-            }
-        )
+        field_dict.update({
+            "chargeBoxIdList": charge_box_id_list,
+            "connectorId": connector_id,
+            "durationInSeconds": duration_in_seconds,
+        })
         if charging_rate_unit is not UNSET:
             field_dict["chargingRateUnit"] = charging_rate_unit
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         charge_box_id_list = cast(list[str], d.pop("chargeBoxIdList"))
+
 
         connector_id = d.pop("connectorId")
 
@@ -67,10 +83,13 @@ class GetCompositeScheduleParams:
 
         _charging_rate_unit = d.pop("chargingRateUnit", UNSET)
         charging_rate_unit: GetCompositeScheduleParamsChargingRateUnit | Unset
-        if isinstance(_charging_rate_unit, Unset):
+        if isinstance(_charging_rate_unit,  Unset):
             charging_rate_unit = UNSET
         else:
             charging_rate_unit = check_get_composite_schedule_params_charging_rate_unit(_charging_rate_unit)
+
+
+
 
         get_composite_schedule_params = cls(
             charge_box_id_list=charge_box_id_list,
@@ -78,6 +97,7 @@ class GetCompositeScheduleParams:
             duration_in_seconds=duration_in_seconds,
             charging_rate_unit=charging_rate_unit,
         )
+
 
         get_composite_schedule_params.additional_properties = d
         return get_composite_schedule_params

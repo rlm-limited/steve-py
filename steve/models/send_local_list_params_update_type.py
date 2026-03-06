@@ -1,12 +1,8 @@
 from typing import Literal, cast
 
-SendLocalListParamsUpdateType = Literal["Differential", "Full"]
+SendLocalListParamsUpdateType = Literal['Differential', 'Full']
 
-SEND_LOCAL_LIST_PARAMS_UPDATE_TYPE_VALUES: set[SendLocalListParamsUpdateType] = {
-    "Differential",
-    "Full",
-}
-
+SEND_LOCAL_LIST_PARAMS_UPDATE_TYPE_VALUES: set[SendLocalListParamsUpdateType] = { 'Differential', 'Full',  }
 
 def check_send_local_list_params_update_type(value: str) -> SendLocalListParamsUpdateType:
     if value in SEND_LOCAL_LIST_PARAMS_UPDATE_TYPE_VALUES:

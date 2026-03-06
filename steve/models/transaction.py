@@ -1,22 +1,32 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.transaction_stop_event_actor import TransactionStopEventActor, check_transaction_stop_event_actor
 from ..types import UNSET, Unset
+
+from ..models.transaction_stop_event_actor import check_transaction_stop_event_actor
+from ..models.transaction_stop_event_actor import TransactionStopEventActor
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
+
+
+
+
 
 T = TypeVar("T", bound="Transaction")
 
 
+
 @_attrs_define
 class Transaction:
-    """For active transactions, all 'stop'-prefixed fields would be null.
+    """ For active transactions, all 'stop'-prefixed fields would be null.
     The energy consumed during the transaction can be calculated by subtracting the 'startValue' from the 'stopValue'.
     The unit of the 'startValue' and 'stopValue' is watt-hours (Wh).
 
@@ -34,7 +44,7 @@ class Transaction:
             stop_timestamp (datetime.datetime | Unset): The timestamp at which the transaction ended
             stop_value (str | Unset): The meter value reading at the end of the transaction
             user_id (int | Unset): The ID of the user who owns the Ocpp Tag associated with this transaction
-    """
+     """
 
     charge_box_id: str | Unset = UNSET
     charge_box_pk: int | Unset = UNSET
@@ -50,6 +60,10 @@ class Transaction:
     stop_value: str | Unset = UNSET
     user_id: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         charge_box_id = self.charge_box_id
@@ -74,6 +88,7 @@ class Transaction:
         if not isinstance(self.stop_event_actor, Unset):
             stop_event_actor = self.stop_event_actor
 
+
         stop_reason = self.stop_reason
 
         stop_timestamp: str | Unset = UNSET
@@ -84,9 +99,11 @@ class Transaction:
 
         user_id = self.user_id
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if charge_box_id is not UNSET:
             field_dict["chargeBoxId"] = charge_box_id
         if charge_box_pk is not UNSET:
@@ -116,6 +133,8 @@ class Transaction:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
@@ -133,28 +152,37 @@ class Transaction:
 
         _start_timestamp = d.pop("startTimestamp", UNSET)
         start_timestamp: datetime.datetime | Unset
-        if isinstance(_start_timestamp, Unset) or _start_timestamp is None:
+        if isinstance(_start_timestamp,  Unset):
             start_timestamp = UNSET
         else:
             start_timestamp = isoparse(_start_timestamp)
+
+
+
 
         start_value = d.pop("startValue", UNSET)
 
         _stop_event_actor = d.pop("stopEventActor", UNSET)
         stop_event_actor: TransactionStopEventActor | Unset
-        if isinstance(_stop_event_actor, Unset) or _stop_event_actor is None:
+        if isinstance(_stop_event_actor,  Unset):
             stop_event_actor = UNSET
         else:
             stop_event_actor = check_transaction_stop_event_actor(_stop_event_actor)
+
+
+
 
         stop_reason = d.pop("stopReason", UNSET)
 
         _stop_timestamp = d.pop("stopTimestamp", UNSET)
         stop_timestamp: datetime.datetime | Unset
-        if isinstance(_stop_timestamp, Unset) or _stop_timestamp is None:
+        if isinstance(_stop_timestamp,  Unset):
             stop_timestamp = UNSET
         else:
             stop_timestamp = isoparse(_stop_timestamp)
+
+
+
 
         stop_value = d.pop("stopValue", UNSET)
 
@@ -175,6 +203,7 @@ class Transaction:
             stop_value=stop_value,
             user_id=user_id,
         )
+
 
         transaction.additional_properties = d
         return transaction

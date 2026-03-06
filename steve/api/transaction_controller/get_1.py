@@ -1,16 +1,24 @@
-import datetime
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.api_error_response import ApiErrorResponse
+from ...models.get_1_period_type import check_get_1_period_type
 from ...models.get_1_period_type import Get1PeriodType
+from ...models.get_1_type import check_get_1_type
 from ...models.get_1_type import Get1Type
 from ...models.transaction import Transaction
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
 
 
 def _get_kwargs(
@@ -24,13 +32,18 @@ def _get_kwargs(
     user_id: list[int] | Unset = UNSET,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
     json_transaction_pk: list[int] | Unset = UNSET
     if not isinstance(transaction_pk, Unset):
         json_transaction_pk = transaction_pk
+
 
     params["transactionPk"] = json_transaction_pk
 
@@ -52,17 +65,20 @@ def _get_kwargs(
     if not isinstance(charge_box_id, Unset):
         json_charge_box_id = charge_box_id
 
+
     params["chargeBoxId"] = json_charge_box_id
 
     json_ocpp_id_tag: list[str] | Unset = UNSET
     if not isinstance(ocpp_id_tag, Unset):
         json_ocpp_id_tag = ocpp_id_tag
 
+
     params["ocppIdTag"] = json_ocpp_id_tag
 
     json_user_id: list[int] | Unset = UNSET
     if not isinstance(user_id, Unset):
         json_user_id = user_id
+
 
     params["userId"] = json_user_id
 
@@ -76,7 +92,9 @@ def _get_kwargs(
         json_to = to.isoformat()
     params["to"] = json_to
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -84,17 +102,19 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ApiErrorResponse | list[Transaction] | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ApiErrorResponse | list[Transaction] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
-        for response_200_item_data in _response_200:
+        for response_200_item_data in (_response_200):
             response_200_item = Transaction.from_dict(response_200_item_data)
+
+
 
             response_200.append(response_200_item)
 
@@ -103,25 +123,35 @@ def _parse_response(
     if response.status_code == 400:
         response_400 = ApiErrorResponse.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = ApiErrorResponse.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 404:
         response_404 = ApiErrorResponse.from_dict(response.json())
 
+
+
         return response_404
 
     if response.status_code == 422:
         response_422 = ApiErrorResponse.from_dict(response.json())
 
+
+
         return response_422
 
     if response.status_code == 500:
         response_500 = ApiErrorResponse.from_dict(response.json())
+
+
 
         return response_500
 
@@ -131,9 +161,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ApiErrorResponse | list[Transaction]]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ApiErrorResponse | list[Transaction]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -154,8 +182,9 @@ def sync_detailed(
     user_id: list[int] | Unset = UNSET,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
+
 ) -> Response[ApiErrorResponse | list[Transaction]]:
-    """Returns a list of transactions based on the query parameters.
+    """  Returns a list of transactions based on the query parameters.
     The query parameters can be used to filter the transactions.
 
     Args:
@@ -180,18 +209,20 @@ def sync_detailed(
 
     Returns:
         Response[ApiErrorResponse | list[Transaction]]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         transaction_pk=transaction_pk,
-        connector_id=connector_id,
-        type_=type_,
-        period_type=period_type,
-        charge_box_id=charge_box_id,
-        ocpp_id_tag=ocpp_id_tag,
-        user_id=user_id,
-        from_=from_,
-        to=to,
+connector_id=connector_id,
+type_=type_,
+period_type=period_type,
+charge_box_id=charge_box_id,
+ocpp_id_tag=ocpp_id_tag,
+user_id=user_id,
+from_=from_,
+to=to,
+
     )
 
     response = client.get_httpx_client().request(
@@ -199,7 +230,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -213,8 +243,9 @@ def sync(
     user_id: list[int] | Unset = UNSET,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
+
 ) -> ApiErrorResponse | list[Transaction] | None:
-    """Returns a list of transactions based on the query parameters.
+    """  Returns a list of transactions based on the query parameters.
     The query parameters can be used to filter the transactions.
 
     Args:
@@ -239,21 +270,22 @@ def sync(
 
     Returns:
         ApiErrorResponse | list[Transaction]
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        transaction_pk=transaction_pk,
-        connector_id=connector_id,
-        type_=type_,
-        period_type=period_type,
-        charge_box_id=charge_box_id,
-        ocpp_id_tag=ocpp_id_tag,
-        user_id=user_id,
-        from_=from_,
-        to=to,
-    ).parsed
+transaction_pk=transaction_pk,
+connector_id=connector_id,
+type_=type_,
+period_type=period_type,
+charge_box_id=charge_box_id,
+ocpp_id_tag=ocpp_id_tag,
+user_id=user_id,
+from_=from_,
+to=to,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -267,8 +299,9 @@ async def asyncio_detailed(
     user_id: list[int] | Unset = UNSET,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
+
 ) -> Response[ApiErrorResponse | list[Transaction]]:
-    """Returns a list of transactions based on the query parameters.
+    """  Returns a list of transactions based on the query parameters.
     The query parameters can be used to filter the transactions.
 
     Args:
@@ -293,24 +326,27 @@ async def asyncio_detailed(
 
     Returns:
         Response[ApiErrorResponse | list[Transaction]]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         transaction_pk=transaction_pk,
-        connector_id=connector_id,
-        type_=type_,
-        period_type=period_type,
-        charge_box_id=charge_box_id,
-        ocpp_id_tag=ocpp_id_tag,
-        user_id=user_id,
-        from_=from_,
-        to=to,
+connector_id=connector_id,
+type_=type_,
+period_type=period_type,
+charge_box_id=charge_box_id,
+ocpp_id_tag=ocpp_id_tag,
+user_id=user_id,
+from_=from_,
+to=to,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -324,8 +360,9 @@ async def asyncio(
     user_id: list[int] | Unset = UNSET,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
+
 ) -> ApiErrorResponse | list[Transaction] | None:
-    """Returns a list of transactions based on the query parameters.
+    """  Returns a list of transactions based on the query parameters.
     The query parameters can be used to filter the transactions.
 
     Args:
@@ -350,19 +387,19 @@ async def asyncio(
 
     Returns:
         ApiErrorResponse | list[Transaction]
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            transaction_pk=transaction_pk,
-            connector_id=connector_id,
-            type_=type_,
-            period_type=period_type,
-            charge_box_id=charge_box_id,
-            ocpp_id_tag=ocpp_id_tag,
-            user_id=user_id,
-            from_=from_,
-            to=to,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+transaction_pk=transaction_pk,
+connector_id=connector_id,
+type_=type_,
+period_type=period_type,
+charge_box_id=charge_box_id,
+ocpp_id_tag=ocpp_id_tag,
+user_id=user_id,
+from_=from_,
+to=to,
+
+    )).parsed

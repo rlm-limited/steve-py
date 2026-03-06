@@ -1,32 +1,46 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.error_response_error_code import ErrorResponseErrorCode, check_error_response_error_code
 from ..types import UNSET, Unset
+
+from ..models.error_response_error_code import check_error_response_error_code
+from ..models.error_response_error_code import ErrorResponseErrorCode
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
 
 T = TypeVar("T", bound="ErrorResponse")
 
 
+
 @_attrs_define
 class ErrorResponse:
-    """
-    Attributes:
-        charge_box_id (str | Unset):
-        error_code (ErrorResponseErrorCode | Unset):
-        error_description (str | Unset):
-        error_details (str | Unset):
-    """
+    """ 
+        Attributes:
+            charge_box_id (str | Unset):
+            error_code (ErrorResponseErrorCode | Unset):
+            error_description (str | Unset):
+            error_details (str | Unset):
+     """
 
     charge_box_id: str | Unset = UNSET
     error_code: ErrorResponseErrorCode | Unset = UNSET
     error_description: str | Unset = UNSET
     error_details: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         charge_box_id = self.charge_box_id
@@ -35,13 +49,16 @@ class ErrorResponse:
         if not isinstance(self.error_code, Unset):
             error_code = self.error_code
 
+
         error_description = self.error_description
 
         error_details = self.error_details
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if charge_box_id is not UNSET:
             field_dict["chargeBoxId"] = charge_box_id
         if error_code is not UNSET:
@@ -53,6 +70,8 @@ class ErrorResponse:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
@@ -60,10 +79,13 @@ class ErrorResponse:
 
         _error_code = d.pop("errorCode", UNSET)
         error_code: ErrorResponseErrorCode | Unset
-        if isinstance(_error_code, Unset):
+        if isinstance(_error_code,  Unset):
             error_code = UNSET
         else:
             error_code = check_error_response_error_code(_error_code)
+
+
+
 
         error_description = d.pop("errorDescription", UNSET)
 
@@ -75,6 +97,7 @@ class ErrorResponse:
             error_description=error_description,
             error_details=error_details,
         )
+
 
         error_response.additional_properties = d
         return error_response

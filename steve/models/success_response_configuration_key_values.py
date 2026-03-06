@@ -1,42 +1,56 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.configuration_key_values import ConfigurationKeyValues
+  from ..models.configuration_key_values import ConfigurationKeyValues
+
+
+
 
 
 T = TypeVar("T", bound="SuccessResponseConfigurationKeyValues")
 
 
+
 @_attrs_define
 class SuccessResponseConfigurationKeyValues:
-    """
-    Attributes:
-        charge_box_id (str | Unset):
-        response (ConfigurationKeyValues | Unset):
-    """
+    """ 
+        Attributes:
+            charge_box_id (str | Unset):
+            response (ConfigurationKeyValues | Unset):
+     """
 
     charge_box_id: str | Unset = UNSET
     response: ConfigurationKeyValues | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.configuration_key_values import ConfigurationKeyValues
         charge_box_id = self.charge_box_id
 
         response: dict[str, Any] | Unset = UNSET
         if not isinstance(self.response, Unset):
             response = self.response.to_dict()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if charge_box_id is not UNSET:
             field_dict["chargeBoxId"] = charge_box_id
         if response is not UNSET:
@@ -44,24 +58,29 @@ class SuccessResponseConfigurationKeyValues:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.configuration_key_values import ConfigurationKeyValues
-
         d = dict(src_dict)
         charge_box_id = d.pop("chargeBoxId", UNSET)
 
         _response = d.pop("response", UNSET)
         response: ConfigurationKeyValues | Unset
-        if isinstance(_response, Unset):
+        if isinstance(_response,  Unset):
             response = UNSET
         else:
             response = ConfigurationKeyValues.from_dict(_response)
+
+
+
 
         success_response_configuration_key_values = cls(
             charge_box_id=charge_box_id,
             response=response,
         )
+
 
         success_response_configuration_key_values.additional_properties = d
         return success_response_configuration_key_values
