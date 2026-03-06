@@ -2,6 +2,34 @@
 
 <!-- version list -->
 
+## v0.3.0 (2026-03-06)
+
+### Bug Fixes
+
+- Add dotenv to get credentails from environment file
+  ([`5e66ccb`](https://github.com/rlm-limited/steve-py/commit/5e66ccbc507c7d0f8bc75f2498d0bce5f0cd0d60))
+
+- Adjust readme to code naming
+  ([`7854861`](https://github.com/rlm-limited/steve-py/commit/785486193fa40bf38b3ffab7a93b25a7545b0326))
+
+- Allow empty expiry date on occp tag forms
+  ([`363be77`](https://github.com/rlm-limited/steve-py/commit/363be77d4e85e1798afcb6d7facf774bcb2b10a8))
+
+- Allow transaction stop event factor to be unset
+  ([`4441a09`](https://github.com/rlm-limited/steve-py/commit/4441a09f81595cef2b0c51a0e9746f53a476de1f))
+
+### Features
+
+- Add build system for local editable install
+  ([`b5ae4ff`](https://github.com/rlm-limited/steve-py/commit/b5ae4ff74ce3edfe5754215ca90d371c9398e7a3))
+
+- Add test transactions test file
+  ([`03a29f3`](https://github.com/rlm-limited/steve-py/commit/03a29f3c8a5b707af6857314b9c4d50983a37791))
+
+- Test ocpp tags api endpoints
+  ([`799e12f`](https://github.com/rlm-limited/steve-py/commit/799e12f9853d8c0cf9b8be4f09d9638c4e5cc9e2))
+
+
 ## v0.2.0 (2026-03-04)
 
 ### Bug Fixes
