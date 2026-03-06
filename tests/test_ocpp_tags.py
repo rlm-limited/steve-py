@@ -18,7 +18,7 @@ BASE_URL = os.environ["BASE_URL"]
 
 def test_create_tag(client: Client) -> None:
     body = OcppTagForm(
-        id_tag="0783089341",
+        id_tag="0783089344",
         parent_id_tag="MPRW",
         max_active_transaction_count=1,
     )
