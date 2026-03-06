@@ -19,7 +19,7 @@ sed 's|"\*/\*"|"application/json"|g' ./docs/openapi.json > ./docs/openapi-fixed.
 ### Step 3. Generating the client
 
 ```sh
-openapi-python-client generate --path ./docs/openapi-fixed.json --config ./open-api-client-config.json --output-path ./steve
+openapi-python-client generate --path ./docs/openapi-fixed.json --config ./open-api-client-config.json --output-path ./steve --overwrite
 ```
 
 ## Usage

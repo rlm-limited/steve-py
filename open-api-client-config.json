@@ -1,3 +1,5 @@
 {
-  "literal_enums": true
+  "literal_enums": true,
+  "project_name_override": "steve-py",
+  "package_name_override": "steve"
 }
