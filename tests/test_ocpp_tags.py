@@ -13,6 +13,7 @@ load_dotenv()
 
 USERNAME = os.environ["USERNAME"]
 PASSWORD = os.environ["PASSWORD"]
+BASE_URL = os.environ["BASE_URL"]
 
 
 def test_create_tag(client: Client) -> None:
@@ -43,7 +44,7 @@ def test_get_specific_tag(client: Client) -> None:
 
 
 if __name__ == "__main__":
-    client = Client(base_url="http://100.90.140.64:8182", 
+    client = Client(base_url=BASE_URL, 
                     headers={
                         "Authorization": f"Basic {b64encode(f'{USERNAME}:{PASSWORD}'.encode()).decode()}"
                     })
