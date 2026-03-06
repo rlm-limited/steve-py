@@ -2,6 +2,34 @@
 
 <!-- version list -->
 
+## v0.4.0 (2026-03-06)
+
+### Bug Fixes
+
+- Re apply fix on transaction stop event factor
+  ([`0d854cb`](https://github.com/rlm-limited/steve-py/commit/0d854cb5da82ac72d1fcba0ef32a2d209a1d218e))
+
+- Restore .gitinore file after generation
+  ([`e3678e0`](https://github.com/rlm-limited/steve-py/commit/e3678e08051247cbf43896d95233e5aa2394d4c2))
+
+- UNSET expirydate on OCPP Tag form
+  ([`1f223cf`](https://github.com/rlm-limited/steve-py/commit/1f223cf0d848199376d0e260ed96a8569edf3724))
+
+### Features
+
+- Add getConnector integrated openapi json file
+  ([`788faf2`](https://github.com/rlm-limited/steve-py/commit/788faf29d8e9d74bab97f640792dfde01debf48a))
+
+- Add gitattributes
+  ([`91b683b`](https://github.com/rlm-limited/steve-py/commit/91b683b112e0a41eac487619d9ab1f62ab8fcbd2))
+
+- Add package name in open api config file
+  ([`cc6d1ad`](https://github.com/rlm-limited/steve-py/commit/cc6d1ad5252b835f91190a8bc4a74fc0f5266390))
+
+- GetCOnnectorStatus with test cases
+  ([`1378366`](https://github.com/rlm-limited/steve-py/commit/1378366d91a404c6ed28d91fe1865e79556b362a))
+
+
 ## v0.3.0 (2026-03-06)
 
 ### Bug Fixes
