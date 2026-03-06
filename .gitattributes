@@ -1,0 +1,4 @@
+steve/models/ocpp_tag_overview.py merge=ours
+steve/models/ocpp_tag_form.py merge=ours
+steve/models/transaction.py merge=ours
+steve/models/connector_status_response.py merge=ours
