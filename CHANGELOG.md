@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v0.4.1 (2026-03-26)
+
+### Bug Fixes
+
+- Normalizes the incoming conector status values
+  ([`c29f3cf`](https://github.com/rlm-limited/steve-py/commit/c29f3cfd2fc94ce4bae48ff7f49e07f28f766b37))
+
+
 ## v0.4.0 (2026-03-06)
 
 ### Bug Fixes
