@@ -1,4 +1,41 @@
-# Documentation
+# steve-py
+
+Python SDK for SteVe. It has three packages:
+
+| Package | What | Written by |
+|---|---|---|
+| `steve` | REST API client: commands such as remote stop, plus tags | **generated** from `docs/openapi.json` (see Quickstart below) |
+| `steve_db` | read-only access to SteVe's database: chargers, connector status, heartbeats, transactions, meter readings | hand-written |
+| `steve_sdk` | one entry point that uses both: reads from the database, commands through REST | hand-written |
+
+Rule: nothing writes to SteVe's database. A database write never reaches a charger, because SteVe holds the charger's websocket and has to send the command itself.
+
+```python
+from steve_sdk import SteveSDK
+from steve_db import TransactionQuery, TransactionStatus
+
+sdk = SteveSDK(
+    base_url="https://steve.example.com",
+    username="api-user", password="api-password",          # a SteVe web user and its API password
+    db_url="mysql+pymysql://ev_ro:...@replica:3306/stevedb", # a SELECT-only user, ideally on a replica
+)
+sdk.db.chargers(["CP-1", "CP-2"])                         # None = every charger, [] = none
+sdk.db.transactions(["CP-1"], TransactionQuery(status=TransactionStatus.active))
+sdk.db.latest_readings([1201, 1202])                      # many transactions in one query
+sdk.commands.remote_stop("CP-1", 1201)                    # returns once the charger answers; never sleeps
+```
+
+Install the database extra with `pip install steve-py[db]` (it adds `sqlalchemy` and `pymysql`).
+
+The SQL is written against steve_mp's schema (`src/main/resources/db/migration`, up to `V1_1_1`). A SteVe upgrade can break it, so run `tests/test_steve_db_live.py` against the new schema before rolling one out:
+
+```sh
+STEVE_TEST_DB_URL=mysql+pymysql://ev_ro:ev_ro@127.0.0.1:3307/stevedb uv run pytest tests/test_steve_db_*.py tests/test_steve_sdk_*.py
+```
+
+**Regenerating `steve/`** overwrites the project folder. The post-hook restores `README.md`, `pyproject.toml`, `.gitignore`, `steve_db/`, `steve_sdk/` and `tests/` from git, so **commit those first**: uncommitted changes to them are lost.
+
+# REST client (`steve`) documentation
 
 ## Quickstart
 

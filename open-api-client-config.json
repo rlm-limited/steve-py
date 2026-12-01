@@ -3,6 +3,6 @@
   "project_name_override": "steve-py",
   "package_name_override": "steve",
   "post_hooks": [
-    "git checkout HEAD -- README.md pyproject.toml .gitignore"
+    "git checkout HEAD -- README.md pyproject.toml .gitignore steve_db steve_sdk tests"
   ]
 }
