@@ -56,13 +56,18 @@ class TransactionQuery(BaseModel):
     status: TransactionStatus = TransactionStatus.all
     limit: int = 50
     offset: int = 0
+    # Pin the result to transactions up to this id, so pages do not shift while
+    # new transactions arrive. Take it from `TransactionPage.newest_id` of page 1.
+    max_id: int | None = None
 
 
 class TransactionPage(BaseModel):
-    total: int
+    total: int  # matching transactions (up to max_id when pinned)
     limit: int
     offset: int
     items: list[Transaction]
+    newest_id: int | None = None  # newest matching transaction id, ignoring max_id
+    newer: int = 0  # matching transactions newer than max_id (0 when not pinned)
 
 
 class Readings(BaseModel):

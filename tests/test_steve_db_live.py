@@ -62,3 +62,29 @@ def test_latest_readings_for_active_transactions(db):
 def test_connection_cannot_write(db):
     with pytest.raises(Exception):
         db.db.fetch_all("DELETE FROM charge_box WHERE 1 = 0")
+
+
+def test_pages_do_not_overlap_and_cover_everything(db):
+    first = db.transactions(None, TransactionQuery(limit=2))
+    if first.total < 3:
+        pytest.skip("need at least 3 transactions")
+    pin = first.newest_id
+    seen = []
+    for page in range((first.total + 1) // 2):
+        p = db.transactions(None, TransactionQuery(limit=2, offset=page * 2, max_id=pin))
+        seen += [t.id for t in p.items]
+    assert len(seen) == len(set(seen)) == first.total
+    assert seen == sorted(seen, reverse=True)
+    assert seen[0] == pin
+
+
+def test_max_id_pins_pages_and_counts_newer(db):
+    first = db.transactions(None, TransactionQuery(limit=5))
+    if first.total < 3:
+        pytest.skip("need at least 3 transactions")
+    ids = [t.id for t in first.items]
+    pinned = db.transactions(None, TransactionQuery(limit=5, max_id=ids[2]))
+    assert pinned.items[0].id == ids[2]  # as if the two newest had not arrived yet
+    assert pinned.newer == 2
+    assert pinned.total == first.total - 2
+    assert pinned.newest_id == first.newest_id

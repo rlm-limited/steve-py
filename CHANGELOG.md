@@ -2,6 +2,27 @@
 
 <!-- version list -->
 
+## v0.5.1 (2026-12-02)
+
+### Features
+
+- Numbered pages for transactions: `TransactionQuery.max_id` pins a page set so
+  pages do not shift while new transactions arrive; `TransactionPage.newest_id`
+  and `TransactionPage.newer` report the newest id and how many arrived since.
+  Computed in the same COUNT query.
+
+
+## v0.5.0 (2026-12-01)
+
+### Features
+
+- `steve_db`: read-only access to SteVe's database (chargers, connector status,
+  heartbeats, transactions, latest readings, transaction metrics, health), over a
+  read-only connection. Install with the `db` extra.
+- `steve_sdk.SteveSDK`: one entry point per SteVe install; reads from the
+  database, commands (remote stop) through the REST API.
+- ([`c3406ef`](https://github.com/rlm-limited/steve-py/commit/c3406ef))
+
 ## v0.4.1 (2026-03-26)
 
 ### Bug Fixes

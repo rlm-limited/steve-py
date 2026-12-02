@@ -28,6 +28,10 @@ def list_transactions(db: ReadOnlyDatabase, refids: list[str] | None, query: Tra
     """
     Transactions on the given chargers, newest first. `refids=None` means every
     charger; an empty list returns an empty page.
+
+    Page N is `offset=(N-1)*limit`. Pass `max_id` (page 1's `newest_id`) to keep
+    later pages stable while new transactions arrive; `newer` then says how many
+    arrived since.
     """
     if refids is not None and not refids:
         return TransactionPage(total=0, limit=query.limit, offset=query.offset, items=[])
@@ -50,11 +54,26 @@ def list_transactions(db: ReadOnlyDatabase, refids: list[str] | None, query: Tra
         where.append("t.stop_timestamp IS NOT NULL")
     where_sql = f"WHERE {' AND '.join(where)}" if where else ""
 
-    total = db.fetch_one(f"SELECT COUNT(*) AS n {TRANSACTION_FROM} {where_sql}", **params)
+    # One scan for the total, the newest id and (when pinned) how many are newer.
+    if query.max_id is not None:
+        counts = db.fetch_one(
+            f"""SELECT COALESCE(SUM(t.transaction_pk <= :max_id), 0) AS n,
+                       COALESCE(SUM(t.transaction_pk > :max_id), 0) AS newer,
+                       MAX(t.transaction_pk) AS newest
+                {TRANSACTION_FROM} {where_sql}""",
+            **params, max_id=query.max_id,
+        )
+        page_where = f"{where_sql} {'AND' if where else 'WHERE'} t.transaction_pk <= :max_id"
+        params["max_id"] = query.max_id
+    else:
+        counts = db.fetch_one(
+            f"SELECT COUNT(*) AS n, 0 AS newer, MAX(t.transaction_pk) AS newest {TRANSACTION_FROM} {where_sql}", **params
+        )
+        page_where = where_sql
     rows = db.fetch_all(
         f"""
         SELECT {TRANSACTION_COLUMNS} {TRANSACTION_FROM}
-        {where_sql}
+        {page_where}
         ORDER BY t.transaction_pk DESC
         LIMIT :limit OFFSET :offset
         """,
@@ -63,10 +82,12 @@ def list_transactions(db: ReadOnlyDatabase, refids: list[str] | None, query: Tra
         offset=query.offset,
     )
     return TransactionPage(
-        total=int(total["n"]) if total else 0,
+        total=int(counts["n"]) if counts else 0,
         limit=query.limit,
         offset=query.offset,
         items=[to_transaction(r) for r in rows],
+        newest_id=int(counts["newest"]) if counts and counts["newest"] is not None else None,
+        newer=int(counts["newer"]) if counts else 0,
     )
 
 
